@@ -837,6 +837,33 @@ void PhyloTree::computeQuartetLikelihoods(vector<QuartetInfo> &lmap_quartet_info
     int *rstream = randstream;
 #endif    
 
+	// Daniel Schlaugies 2026-12-08 begin
+	if (quartets_drawn && params->shuffle_quartet_seqs) {
+		SprngURBG rng(rstream);
+
+#ifdef _OPENMP
+    	#pragma omp for schedule(guided)
+#endif
+    	for (int64_t qid = 0; qid < params->lmap_num_quartets; qid++) {
+			switch (numGroups)
+			{
+			case 1:
+				shuffle(begin(lmap_quartet_info[qid].seqID), end(lmap_quartet_info[qid].seqID), rng);
+				break;
+			case 2:
+				shuffle(begin(lmap_quartet_info[qid].seqID), begin(lmap_quartet_info[qid].seqID) + 2, rng);
+				shuffle(begin(lmap_quartet_info[qid].seqID) + 2, end(lmap_quartet_info[qid].seqID), rng);
+				break;
+			case 3:
+				shuffle(begin(lmap_quartet_info[qid].seqID) + 2, end(lmap_quartet_info[qid].seqID), rng);
+				break;
+			default:
+				break;
+			}
+		}
+	}
+	// Daniel Schlaugies 2026-12-08 end
+
 #ifdef _OPENMP
     #pragma omp for schedule(guided)
 #endif
