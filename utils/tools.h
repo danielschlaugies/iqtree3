@@ -3545,6 +3545,43 @@ int init_multi_rstreams();
  */
 int finish_multi_rstreams();
 
+// Daniel Schlaugies 2026-12-08 begin
+/**
+ * @brief Uniform Random Bit Generator adapter for SPRNG.
+ *
+ * Wraps the SPRNG `isprng()` function to provide an interface compatible
+ * with the C++ Uniform Random Bit Generator (URBG) requirements.
+ *
+ * The generator does not take ownership of the supplied random stream.
+ * The stream must remain valid for the lifetime of this object.
+ *
+ * @note The generator produces values in the range [0, 2^31 - 1].
+ */
+class SprngURBG {
+public:
+    using result_type = uint32_t;
+
+    explicit SprngURBG(int *rstream) : rstream(rstream) {}
+
+    static constexpr result_type min() {
+        return 0;
+    }
+
+    static constexpr result_type max() {
+        // (1u << 31) - 1
+        return 0x7FFFFFFF;
+    }
+
+    result_type operator()() {
+        return static_cast<result_type>(isprng(rstream));
+    }
+
+private:
+    // non-owning pointer
+    int* const rstream;
+};
+// Daniel Schlaugies 2026-12-08 end
+
 /**
  * returns a random integer in the range [0; n - 1]
  * @param n upper-bound of random number
