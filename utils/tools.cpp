@@ -7486,6 +7486,7 @@ void Params::setDefault() {
     compute_seq_identity_along_tree = false;
     compute_seq_composition = true;
     lmap_num_quartets = -1;
+    shuffle_quartet_seqs = true;
     lmap_cluster_file = nullptr;
     print_lmap_quartet_lh = false;
     link_alpha = false;
