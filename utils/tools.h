@@ -2476,6 +2476,10 @@ public:
     /** number of quartets for likelihood mapping */
     int64_t lmap_num_quartets;
 
+    // Daniel Schlaugies 2026-12-08
+    /** whether to randomly permute the order of the four sequences within each quartet when all quartets are drawn (default: true) */
+    bool shuffle_quartet_seqs = true;
+
     /**
             file containing the cluster information for clustered likelihood mapping
      */

@@ -4993,6 +4993,12 @@ void parseArg(int argc, char *argv[], Params &params) {
 				continue;
 			}
 
+            // Daniel Schlaugies 2026-12-08
+            if (strcmp(argv[cnt], "-no-shuffle-quartet-seqs") == 0 || strcmp(argv[cnt], "--no-shuffle-quartet-seqs") == 0) {
+                params.shuffle_quartet_seqs = false;
+                continue;
+            }
+
 			if (strcmp(argv[cnt], "-lmclust") == 0 || strcmp(argv[cnt], "--lmclust") == 0) {
 				cnt++;
 				if (cnt >= argc)
