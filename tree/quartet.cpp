@@ -1426,6 +1426,19 @@ void PhyloTree::doLikelihoodMapping() {
         lmap_seq_quartet_info[lmap_quartet_info[qid].seqID[2]].countarr[tempreg]++;
         lmap_seq_quartet_info[lmap_quartet_info[qid].seqID[3]].countarr[tempreg]++;
     }
+
+	// Daniel Schlaugies 2026-12-09 begin
+	// compute mapping averages over pairs of identical sequences
+	lmap_twin_seq_quartet_info.resize(removed_seqs.size());
+	for (size_t i = 0; i < removed_seqs.size(); i++) {
+		int first_index = aln->getSeqID(twin_seqs[i]);
+		int second_index = aln->getSeqID(second_twin_seqs[i]);
+
+		for (size_t j = 0; j < LM_MAX; j++) {
+			lmap_twin_seq_quartet_info[i].countarr[j] = lmap_seq_quartet_info[first_index].countarr[j] + lmap_seq_quartet_info[second_index].countarr[j];
+		}
+	}
+	// Daniel Schlaugies 2026-12-09 end
     
     if (params->print_lmap_quartet_lh) {
         // print quartet file
@@ -1703,6 +1716,31 @@ void PhyloTree::reportLikelihoodMapping(ofstream &out) {
         	   << " (" << setw(6) << (double) 100.0*lmap_seq_quartet_info[qid].countarr[9]/sumq0 << ")  " 
         	   << PhyloTree::aln->getSeqName(qid) << endl;
 	    } else {
+
+			if (params->lmap_show_identical) {
+				for (size_t i = 0; i < removed_seqs.size(); i++) {
+					if (i == 0) {
+						out << "-----------------------------------------------------------------------------" << endl;
+						out << "averaged statistics for removed identical sequences:" << endl;
+					}
+					int64_t sumq0, sumq = lmap_twin_seq_quartet_info[i].countarr[7] + lmap_twin_seq_quartet_info[i].countarr[8] + lmap_twin_seq_quartet_info[i].countarr[9];
+					if (sumq>0) sumq0=sumq;
+					else sumq0=1;
+
+					out.setf(ios::fixed, ios::floatfield); // set fixed floating format
+					out.precision(2);
+					out << setw(4) << "*" << setprecision(1) 
+						<< setw(9) << (double) sumq / 2.0 
+					<< setw(7) << (double) lmap_twin_seq_quartet_info[i].countarr[7] / 2.0 << setprecision(2)
+					<< " (" << setw(6) << (double) 100.0*lmap_twin_seq_quartet_info[i].countarr[7]/sumq0 << ") "
+					<< setw(7) << setprecision(1) << (double) lmap_twin_seq_quartet_info[i].countarr[8] / 2.0 << setprecision(2)
+					<< " (" << setw(6) << (double) 100.0*lmap_twin_seq_quartet_info[i].countarr[8]/sumq0 << ") "
+					<< setw(7) << setprecision(1) << (double) lmap_twin_seq_quartet_info[i].countarr[9] / 2.0 << setprecision(2)
+					<< " (" << setw(6) << (double) 100.0*lmap_twin_seq_quartet_info[i].countarr[9]/sumq0 << ")  " 
+					<< removed_seqs[i] << " (identical to seq " << aln->getSeqID(twin_seqs[i]) + 1 << ": "  << twin_seqs[i] << " and seq " << aln->getSeqID(second_twin_seqs[i]) + 1 << ": " << second_twin_seqs[i] << ")" << endl;
+				}
+			}
+
 	       out << "-----------------------------------------------------------------------------" << endl;
                out.setf(ios::fixed, ios::floatfield); // set fixed floating format
                out.precision(2);
@@ -1747,6 +1785,40 @@ void PhyloTree::reportLikelihoodMapping(ofstream &out) {
         	   << " (" << setw(6) << (double) 100.0*lmap_seq_quartet_info[qid].countarr[6]/sumq0 << ")  "
         	   << PhyloTree::aln->getSeqName(qid) << endl;
 	    } else {
+			if (params->lmap_show_identical) {
+				for (size_t i = 0; i < removed_seqs.size(); i++) {
+					if (i == 0) {
+						out << "------------------------------------------------------------------------------------------------------------------------------------------------" << endl;
+						out << "averaged statistics for removed identical sequences:" << endl;
+					}
+					int64_t sumq0, sumq = lmap_twin_seq_quartet_info[i].countarr[7] + lmap_twin_seq_quartet_info[i].countarr[8] + lmap_twin_seq_quartet_info[i].countarr[9];
+					if (sumq>0) sumq0=sumq;
+					else sumq0=1;
+
+
+					out.setf(ios::fixed, ios::floatfield); // set fixed floating format
+					out.precision(2);
+					out << setw(4) << "*" << setprecision(1)
+						<< setw(9) << (double) sumq / 2.0
+						<< setw(7) << (double) lmap_twin_seq_quartet_info[i].countarr[0] / 2.0 << setprecision(2)
+						<< " (" << setw(6) << (double) 100.0*lmap_twin_seq_quartet_info[i].countarr[0]/sumq0 << ") "
+				<< setw(7) << setprecision(1) << (double) lmap_twin_seq_quartet_info[i].countarr[1]  / 2.0 << setprecision(2)
+					<< " (" << setw(6) << (double) 100.0*lmap_twin_seq_quartet_info[i].countarr[1]/sumq0 << ") "
+				<< setw(7) << setprecision(1) << (double) lmap_twin_seq_quartet_info[i].countarr[2] / 2.0 << setprecision(2)
+					<< " (" << setw(6) << (double) 100.0*lmap_twin_seq_quartet_info[i].countarr[2]/sumq0 << ") "
+				<< setw(7) << setprecision(1) << (double) lmap_twin_seq_quartet_info[i].countarr[3] / 2.0 << setprecision(2)
+				<< " (" << setw(6) << (double) 100.0*lmap_twin_seq_quartet_info[i].countarr[3]/sumq0 << ") "
+				<< setw(7) << setprecision(1) << (double) lmap_seq_quartet_info[i].countarr[4] / 2.0 << setprecision(2)
+				<< " (" << setw(6) << (double) 100.0*lmap_twin_seq_quartet_info[i].countarr[4]/sumq0 << ") "
+				<< setw(7) << setprecision(1) << (double) lmap_twin_seq_quartet_info[i].countarr[5] / 2.0 << setprecision(2)
+				<< " (" << setw(6) << (double) 100.0*lmap_seq_quartet_info[qid].countarr[5]/sumq0 << ") "
+				<< setw(7) << setprecision(1) << (double) lmap_twin_seq_quartet_info[i].countarr[6] / 2.0 << setprecision(2)
+				<< " (" << setw(6) << (double) 100.0*lmap_twin_seq_quartet_info[i].countarr[6]/sumq0 << ")  "
+				<< removed_seqs[i] << " (identical to seq " << aln->getSeqID(twin_seqs[i]) + 1 << ": "  << twin_seqs[i] << " and seq " << aln->getSeqID(second_twin_seqs[i]) + 1 << ": " << second_twin_seqs[i] << ")" << endl;
+
+				}
+			}
+
 	       out << "------------------------------------------------------------------------------------------------------------------------------------------------" << endl;
                out.setf(ios::fixed, ios::floatfield); // set fixed floating format
                out.precision(2);
@@ -1794,6 +1866,33 @@ void PhyloTree::reportLikelihoodMapping(ofstream &out) {
                    << " (" << setw(6) << (double) 100.0*unres/sumq0 << ")  "
         	   << PhyloTree::aln->getSeqName(qid) << endl;
 	    } else {
+			if (params->lmap_show_identical) {
+				for (size_t i = 0; i < removed_seqs.size(); i++) {
+					if(i == 0) {
+						out << "-----------------------------------------------------------------------------" << endl;
+						out << "averaged statistics for removed identical sequences:" << endl;
+					}
+					int64_t resolved = lmap_twin_seq_quartet_info[i].countarr[LM_REG1] + lmap_twin_seq_quartet_info[i].countarr[LM_REG2] + lmap_twin_seq_quartet_info[i].countarr[LM_REG3];
+					int64_t partly   = lmap_twin_seq_quartet_info[i].countarr[LM_REG4] + lmap_twin_seq_quartet_info[i].countarr[LM_REG5] + lmap_twin_seq_quartet_info[i].countarr[LM_REG6];
+					int64_t unres    = lmap_twin_seq_quartet_info[i].countarr[LM_REG7];
+					int64_t sumq0, sumq = lmap_twin_seq_quartet_info[i].countarr[7] + lmap_twin_seq_quartet_info[i].countarr[8] + lmap_twin_seq_quartet_info[i].countarr[9];
+					if (sumq>0) sumq0=sumq;
+					else sumq0=1;
+
+				out.setf(ios::fixed, ios::floatfield); // set fixed floating format
+				out.precision(2);
+				out << setw(4) << "*" << setprecision(1)
+					<< setw(9) << (double) sumq / 2.0
+					<< setw(7) << (double) resolved / 2.0 << setprecision(2)
+					<< " (" << setw(6) << (double) 100.0*resolved/sumq0 << ") "
+					<< setw(7) << setprecision(1) << (double) partly / 2.0 << setprecision(2)
+					<< " (" << setw(6) << (double) 100.0*partly/sumq0 << ") "
+					<< setw(7) << setprecision(1) << (double) unres / 2.0 << setprecision(2)
+					<< " (" << setw(6) << (double) 100.0*unres/sumq0 << ")  "
+					<< removed_seqs[i] << " (identical to seq " << aln->getSeqID(twin_seqs[i]) + 1 << ": "  << twin_seqs[i] << " and seq " << aln->getSeqID(second_twin_seqs[i]) + 1 << ": " << second_twin_seqs[i] << ")" << endl;
+
+				}
+			}
 	       out << "-----------------------------------------------------------------------------" << endl;
                out.setf(ios::fixed, ios::floatfield); // set fixed floating format
                out.precision(2);

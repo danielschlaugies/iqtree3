@@ -5721,9 +5721,9 @@ void PhyloTree::removeIdenticalSeqs(Params &params) {
     Alignment *new_aln;
     // 2017-03-31: always keep two identical sequences no matter if -bb or not, to avoid conflict between 2 subsequent runs
     if (params.root) {
-        new_aln = aln->removeIdenticalSeq((string)params.root, true, removed_seqs, twin_seqs);
+        new_aln = aln->removeIdenticalSeq((string)params.root, true, removed_seqs, twin_seqs, second_twin_seqs);
     } else {
-        new_aln = aln->removeIdenticalSeq("", true, removed_seqs, twin_seqs);
+        new_aln = aln->removeIdenticalSeq("", true, removed_seqs, twin_seqs, second_twin_seqs);
     }
     if (removed_seqs.size() > 0) {
         cout << "NOTE: " << removed_seqs.size() << " identical sequences (see below) will be ignored for subsequent analysis" << endl;

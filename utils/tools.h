@@ -2454,6 +2454,10 @@ public:
     /** TRUE (default) to ignore identical sequences and add them back at the end */
     bool ignore_identical_seqs;
 
+    // Daniel Schlaugies 2026-12-09
+    /* whether to print statistics in likelihood mapping analysis for identical sequences, i.e. by averaging over the sequences that are identical and kept (default: false) */
+    bool lmap_show_identical;
+
     /** TRUE to write initial tree to a file (default: false) */
     bool write_init_tree;
 

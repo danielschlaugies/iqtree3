@@ -408,7 +408,7 @@ int Alignment::checkIdenticalSeq()
 }
 */
 
-Alignment *Alignment::removeIdenticalSeq(string not_remove, bool keep_two, StrVector &removed_seqs, StrVector &target_seqs)
+Alignment *Alignment::removeIdenticalSeq(string not_remove, bool keep_two, StrVector &removed_seqs, StrVector &target_seqs, StrVector &second_twins)
 {
     auto n = getNSeq();
     IntVector checked;
@@ -440,6 +440,7 @@ Alignment *Alignment::removeIdenticalSeq(string not_remove, bool keep_two, StrVe
 
     bool listIdentical = !Params::getInstance().suppress_duplicate_sequence_warnings;
 
+    string second_twin_seq_name;
     auto startCheck = getRealTime();
 	for (size_t seq1 = 0; seq1 < getNSeq(); ++seq1) {
         if (checked[seq1]) {
@@ -466,11 +467,15 @@ Alignment *Alignment::removeIdenticalSeq(string not_remove, bool keep_two, StrVe
             if (removed_seqs.size()+3 < getNSeq() && (!keep_two || !first_ident_seq)) {
                 removed_seqs.push_back(getSeqName(seq2));
                 target_seqs.push_back(getSeqName(seq1));
+                second_twins.push_back(second_twin_seq_name);
                 removed[seq2] = true;
             } else {
                 if (listIdentical) {
                     cout << "NOTE: " << getSeqName(seq2) << " is identical to " << getSeqName(seq1) << " but kept for subsequent analysis" << endl;
                 }
+            }
+            if (first_ident_seq) {
+                second_twin_seq_name = getSeqName(seq2);
             }
             checked[seq2] = 1;
             first_ident_seq = false;

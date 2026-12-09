@@ -521,9 +521,10 @@ public:
      * @param keep_two TRUE to keep 2 out of k identical sequences, false to keep only 1
      * @param removed_seqs (OUT) name of removed sequences
      * @param target_seqs (OUT) corresponding name of kept sequence that is identical to the removed sequences
+     * @param second_twins (OUT) corresponding name of second kept sequence that is identical to the removed sequences
      * @return this if no sequences were removed, or new alignment if at least 1 sequence was removed
      */
-    virtual Alignment *removeIdenticalSeq(string not_remove, bool keep_two, StrVector &removed_seqs, StrVector &target_seqs);
+    virtual Alignment *removeIdenticalSeq(string not_remove, bool keep_two, StrVector &removed_seqs, StrVector &target_seqs, StrVector &second_twins);
 
     /**
      * calculating hashes for sequences

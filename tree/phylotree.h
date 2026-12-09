@@ -1960,6 +1960,12 @@ public:
      */
     vector<SeqQuartetInfo> lmap_seq_quartet_info;
 
+    // Daniel Schlaugies 2026-12-09
+    /**
+     * for doLikelihoodMapping, reportLikelihoodMapping: likelihood mapping information for removed sequences by averaging over identical kept sequences
+     */
+    vector<SeqQuartetInfo> lmap_twin_seq_quartet_info;
+
     /** generate a bunch of quartets and compute likelihood for 3 quartet trees for each replicate
         @param lmap_num_quartets number of quartets
         @param lmap_quartet_info (OUT) vector of quartet information
@@ -2157,6 +2163,10 @@ public:
 
 	/** sequence that are identical to one of the removed sequences */
 	StrVector twin_seqs;
+
+    // Daniel Schlaugies 2026-12-09
+    /** second sequences names that are identical to one of the removed sequences */
+    StrVector second_twin_seqs;
 
 	size_t num_partial_lh_computations;
 

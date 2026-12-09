@@ -1538,6 +1538,11 @@ void parseArg(int argc, char *argv[], Params &params) {
                 params.ignore_identical_seqs = false;
                 continue;
             }
+            if (strcmp(argv[cnt], "--show-ident") == 0 || strcmp(argv[cnt], "-show-ident") == 0) {
+                params.lmap_show_identical = true;
+                continue;
+            }
+
 			if (strcmp(argv[cnt], "-rcsg") == 0) {
 				cnt++;
 				if (cnt >= argc)
@@ -7472,6 +7477,7 @@ void Params::setDefault() {
     print_splits_file = false;
     print_splits_nex_file = true;
     ignore_identical_seqs = true;
+    lmap_show_identical = false;
     write_init_tree = false;
     write_candidate_trees = false;
     write_branches = false;
