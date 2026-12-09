@@ -365,6 +365,9 @@ void Alignment::checkSeqName() {
     delete [] count_per_seq;
 }
 
+// Daniel Schlaugies 2026-12-09
+// this is not used
+/*
 int Alignment::checkIdenticalSeq()
 {
     //Todo: This should use sequence hashing.
@@ -403,6 +406,7 @@ int Alignment::checkIdenticalSeq()
     }
 	return num_identical;
 }
+*/
 
 Alignment *Alignment::removeIdenticalSeq(string not_remove, bool keep_two, StrVector &removed_seqs, StrVector &target_seqs)
 {
