@@ -1079,10 +1079,10 @@ Alignment *SuperAlignment::removeIdenticalSeq(string not_remove, bool keep_two, 
         for (auto ait = partitions.begin(); ait != partitions.end(); ait++, part++) {
             int  subseq1 = taxa_index[seq1][part];
             bool present = ( 0 < subseq1 );
-            adjustHash(present, hash);
+            boost::hash_combine<bool>(hash, present);
             if (present) {
-                for (iterator it = (*ait)->begin(); it != (*ait)->end(); it++) {
-                    adjustHash((*it)[subseq1],hash);
+                for (const Pattern &p : *this) {
+                    boost::hash_combine<StateType>(hash, p[subseq1]);
                 }
             }
         }

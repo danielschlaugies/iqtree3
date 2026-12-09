@@ -15,6 +15,7 @@
 #include <map>
 #include <vector>
 #include <bitset>
+#include <boost/container_hash/hash.hpp>
 #include "pattern.h"
 #include "ncl/ncl.h"
 

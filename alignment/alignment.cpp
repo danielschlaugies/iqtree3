@@ -426,8 +426,8 @@ Alignment *Alignment::removeIdenticalSeq(string not_remove, bool keep_two, StrVe
     #endif
     for (int seq1=0; seq1<n; ++seq1) {
         size_t hash = 0;
-        for (iterator it = begin(); it != end(); ++it) {
-            adjustHash((*it)[seq1], hash);
+        for (const Pattern &p : *this) {
+            boost::hash_combine<StateType>(hash, p[seq1]);
         }
         hashes[seq1] = hash;
         ++progress;
@@ -508,6 +508,11 @@ Alignment *Alignment::removeIdenticalSeq(string not_remove, bool keep_two, StrVe
     }
 }
 
+// Daniel Schlaugies 2026-12-09 begin
+// This is not needed, Boost is a dependency nowadays anyway
+// instead call boost::hash_combine
+// note that StatType is uint32_t, therefore boost::hash<StateType> works
+/*
 void Alignment::adjustHash(StateType v, size_t& hash) const {
     //Based on what boost::hash_combine() does.
     //For now there's no need for a templated version
@@ -521,6 +526,8 @@ void Alignment::adjustHash(bool v, size_t& hash) const {
     hash ^= std::hash<bool>()(v) + 0x9e3779b9
                      + (hash<<6) + (hash>>2);
 }
+*/
+// Daniel Schlaugies 2026-12-09 end
 
 // added by TD
 vector<float> Alignment::computeSummaryStats(int seq1_idx, int seq2_idx) {
